@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Blender — fuse two words into one</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<main id="app" aria-label="Word Blender: fuse two words into one new word">
+  <header id="topbar">
+    <div id="brand">WORD <span>BLENDER</span></div>
+    <div id="hud">
+      <div class="hud-box"><span class="hud-label">ROUND</span><span id="hud-round">1 / 10</span></div>
+      <div class="hud-box"><span class="hud-label">SCORE</span><span id="hud-score">0</span></div>
+      <div class="hud-box"><span class="hud-label">STREAK</span><span id="hud-streak">0</span></div>
+    </div>
+  </header>
+
+  <section id="screen-title" class="screen">
+    <h1>WORD <span>BLENDER</span></h1>
+    <p class="tagline">Two words go in. One new word comes out.</p>
+    <div class="demo">
+      <span class="word-chip">BREAKFAST</span><span class="plus">+</span><span class="word-chip">LUNCH</span>
+      <span class="plus">=</span><span class="word-chip blend">BRUNCH</span>
+    </div>
+    <div class="howto">
+      <h2>HOW TO PLAY</h2>
+      <ol>
+        <li>Each round shows <b>two words</b> and a <b>clue</b>. Fuse them into one real word — the <b>blend</b>.</li>
+        <li>Type letters (or tap the keys below) and press <b>ENTER</b> to blend. Your blend must be exactly as long as the hidden word.</li>
+        <li>After each guess the tiles light up: <span class="swatch good">green</span> = right letter, right spot · <span class="swatch near">amber</span> = in the word, wrong spot · <span class="swatch miss">grey</span> = not in it.</li>
+        <li>The <b>Blend-o-meter</b> shows how much of each source word your guess borrowed.</li>
+        <li><b>HINT</b> reveals one letter (−15 pts). A wrong guess costs −10 pts. 6 guesses per round.</li>
+      </ol>
+      <p class="twist"><b>The twist:</b> a good blend steals the <i>start</i> of the first word and the <i>end</i> of the second — BR<b>U</b>NCH keeps BR from BREAKFAST and UNCH from LUNCH. Steal the seam, not the middle.</p>
+      <p class="controls"><b>Controls:</b> type letters · <b>Enter</b> blend · <b>Backspace</b> delete · <b>H</b> hint · <b>N</b> next round · mouse works too — click the on-screen keys.</p>
+    </div>
+    <button id="btn-start" class="big-btn">START BLENDING</button>
+    <p class="fine">10 rounds · no timer · best score saved in this browser</p>
+  </section>
+
+  <section id="screen-play" class="screen" hidden>
+    <div id="clue-box">
+      <div id="clue-label">FUSE THESE TWO WORDS</div>
+      <div id="source-words">
+        <span class="word-chip" id="word-a">BREAKFAST</span><span class="plus">+</span><span class="word-chip" id="word-b">LUNCH</span>
+      </div>
+      <div id="clue-text">the meal between breakfast and lunch</div>
+    </div>
+    <div id="meter">
+      <div class="meter-row"><span class="meter-name" id="meter-a-name">BREAKFAST</span><div class="meter-track"><div class="meter-fill" id="meter-a-fill"></div></div><span class="meter-val" id="meter-a-val">0 / 2</span></div>
+      <div class="meter-row"><span class="meter-name" id="meter-b-name">LUNCH</span><div class="meter-track"><div class="meter-fill" id="meter-b-fill"></div></div><span class="meter-val" id="meter-b-val">0 / 4</span></div>
+      <div id="meter-note">Blend-o-meter — how much of each word your last guess borrowed</div>
+    </div>
+    <div id="board" aria-label="Guesses"></div>
+    <div id="hint-line" aria-label="Hint letters"></div>
+    <div id="message" role="status" aria-live="polite"></div>
+    <div id="actions">
+      <button id="btn-hint" class="btn">HINT (−15)</button>
+      <button id="btn-blend" class="btn primary">BLEND ⏎</button>
+      <button id="btn-next" class="btn" hidden>NEXT ROUND →</button>
+    </div>
+    <div id="keyboard" aria-label="On-screen keyboard"></div>
+  </section>
+
+  <section id="screen-end" class="screen" hidden>
+    <h1>BLENDING DONE!</h1>
+    <p class="tagline" id="end-verdict">You fused 9 of 10 words.</p>
+    <div id="final-score"><span id="end-score">840</span><span class="final-label">POINTS</span></div>
+    <div id="end-stats"></div>
+    <div id="end-blends"></div>
+    <button id="btn-again" class="big-btn">BLEND AGAIN</button>
+    <p class="fine">Best score in this browser: <span id="end-best">840</span></p>
+  </section>
+</main>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
